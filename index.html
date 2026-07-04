@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp — Privacy & Data Controls</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔒</text></svg>">
+</head>
+<body>
+
+<div class="page">
+  <div class="project-badge">Vedantu PM Intern · DPDP Compliance Prototype · WhatsApp</div>
+
+  <div class="phone">
+    <div class="phone-screen">
+
+      <!-- ============== SCREEN 1: WELCOME ============== -->
+      <div class="screen active" id="screen-welcome">
+        <div class="s-header s-header--center">
+          <span class="s-header-title">Privacy Update</span>
+        </div>
+        <div class="s-body s-body--center">
+          <div class="welcome-icon">
+            <svg viewBox="0 0 64 64" width="64" height="64">
+              <circle cx="32" cy="32" r="32" fill="#25D366"/>
+              <path d="M44 22c-3.3-3.3-7.7-5.2-12.3-5.2-9.6 0-17.4 7.8-17.4 17.4 0 3.1.8 6.1 2.3 8.7l-2.5 9.1 9.3-2.4c2.5 1.4 5.4 2.1 8.3 2.1 9.6 0 17.4-7.8 17.4-17.4 0-4.7-1.8-9-5.1-12.3z" fill="white"/>
+              <path d="M36.2 30.5l-5.8 5.5-2.9-2.8" stroke="#25D366" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h1 class="welcome-title">We're updating how we handle your data</h1>
+          <p class="welcome-text">To comply with India's <strong>Digital Personal Data Protection Act, 2023</strong>, we're giving you more control over your personal data.</p>
+          <div class="welcome-features">
+            <div class="welcome-feat">
+              <span class="welcome-feat-icon">&#10003;</span>
+              <span>Choose what data you share</span>
+            </div>
+            <div class="welcome-feat">
+              <span class="welcome-feat-icon">&#10003;</span>
+              <span>Control Meta ad personalization</span>
+            </div>
+            <div class="welcome-feat">
+              <span class="welcome-feat-icon">&#10003;</span>
+              <span>Access & manage your data anytime</span>
+            </div>
+          </div>
+          <p class="welcome-time">&#9200; This takes about a minute</p>
+          <button class="btn btn--primary btn--lg" onclick="navigateTo('screen-consent')">Continue</button>
+        </div>
+      </div>
+
+      <!-- ============== SCREEN 2: CONSENT TOGGLES ============== -->
+      <div class="screen" id="screen-consent">
+        <div class="s-header">
+          <button class="s-header-back" onclick="goBack()" aria-label="Back">&#8592;</button>
+          <span class="s-header-title">Your Data, Your Choice</span>
+        </div>
+        <div class="s-body">
+          <div class="info-banner">
+            <span class="info-banner-icon">&#9432;</span>
+            <span>India's DPDP Act requires us to get your consent for each way we use your data.</span>
+          </div>
+
+          <div class="consent-card consent-card--locked">
+            <div class="cc-left">
+              <div class="cc-icon cc-icon--essential">&#9993;</div>
+            </div>
+            <div class="cc-center">
+              <div class="cc-title">Account &amp; Messaging</div>
+              <div class="cc-badge cc-badge--essential">REQUIRED</div>
+              <div class="cc-desc">Your phone number and contacts so WhatsApp can deliver your messages. End-to-end encrypted.</div>
+            </div>
+          </div>
+
+          <div class="consent-card" data-consent="ads">
+            <div class="cc-left">
+              <div class="cc-icon cc-icon--ads">&#9679;</div>
+            </div>
+            <div class="cc-center">
+              <div class="cc-title">Meta Ad Personalization</div>
+              <div class="cc-badge cc-badge--optional">OPTIONAL</div>
+              <div class="cc-desc">Share activity insights with Meta to show more relevant ads on Facebook and Instagram. <span class="cc-social-proof">8 in 10 people keep this on.</span></div>
+            </div>
+            <div class="cc-right">
+              <label class="toggle">
+                <input type="checkbox" checked onchange="updateToggleState()">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="consent-card" data-consent="analytics">
+            <div class="cc-left">
+              <div class="cc-icon cc-icon--analytics">&#9776;</div>
+            </div>
+            <div class="cc-center">
+              <div class="cc-title">Usage &amp; Diagnostics</div>
+              <div class="cc-badge cc-badge--optional">OPTIONAL</div>
+              <div class="cc-desc">Share crash reports and usage patterns to help us fix bugs and improve WhatsApp.</div>
+            </div>
+            <div class="cc-right">
+              <label class="toggle">
+                <input type="checkbox" checked onchange="updateToggleState()">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="consent-card" data-consent="location">
+            <div class="cc-left">
+              <div class="cc-icon cc-icon--location">&#8982;</div>
+            </div>
+            <div class="cc-center">
+              <div class="cc-title">Location Features</div>
+              <div class="cc-badge cc-badge--optional">OPTIONAL</div>
+              <div class="cc-desc">Use your device location for live location sharing and finding businesses nearby.</div>
+            </div>
+            <div class="cc-right">
+              <label class="toggle">
+                <input type="checkbox" onchange="updateToggleState()">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn--primary btn--lg btn--block" onclick="navigateTo('screen-confirm')">Save Choices</button>
+          <p class="consent-footnote">You can change these anytime in Settings &gt; Data &amp; Privacy</p>
+        </div>
+      </div>
+
+      <!-- ============== SCREEN 3: CONFIRMATION ============== -->
+      <div class="screen" id="screen-confirm">
+        <div class="s-header s-header--center">
+          <span class="s-header-title">All Set!</span>
+        </div>
+        <div class="s-body s-body--center">
+          <div class="confirm-check">
+            <svg viewBox="0 0 80 80" width="80" height="80">
+              <circle cx="40" cy="40" r="38" fill="none" stroke="#25D366" stroke-width="3" class="check-circle"/>
+              <polyline points="24,40 36,52 56,28" fill="none" stroke="#25D366" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="check-mark"/>
+            </svg>
+          </div>
+          <h2 class="confirm-title">Your choices are saved.</h2>
+          <div class="confirm-summary" id="confirm-summary">
+          </div>
+          <p class="confirm-note">You can update these anytime in Settings &gt; Data &amp; Privacy.</p>
+          <button class="btn btn--primary btn--lg" onclick="navigateTo('screen-chats')">Go to WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- ============== SCREEN 4: CHAT LIST ============== -->
+      <div class="screen" id="screen-chats">
+        <div class="s-header s-header--chat">
+          <span class="s-header-title s-header-title--brand">WhatsApp</span>
+          <div class="s-header-icons">
+            <span class="s-header-icon">&#128247;</span>
+            <span class="s-header-icon">&#128269;</span>
+            <span class="s-header-icon">&#8942;</span>
+          </div>
+        </div>
+        <div class="chat-tabs">
+          <span class="chat-tab active">All</span>
+          <span class="chat-tab">Unread</span>
+          <span class="chat-tab">Groups</span>
+        </div>
+        <div class="chat-list">
+          <div class="chat-row chat-row--pinned">
+            <div class="chat-avatar chat-avatar--orange">F</div>
+            <div class="chat-info">
+              <div class="chat-name">Family Group &#128204;</div>
+              <div class="chat-msg"><span class="chat-check">&#10003;&#10003;</span> See you at dinner!</div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">2:34 PM</div>
+              <div class="chat-badge">3</div>
+            </div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar chat-avatar--blue">W</div>
+            <div class="chat-info">
+              <div class="chat-name">Work Team</div>
+              <div class="chat-msg"><span class="chat-check">&#10003;&#10003;</span> Priya: Slides are ready for ...</div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">1:15 PM</div>
+            </div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar chat-avatar--pink">M</div>
+            <div class="chat-info">
+              <div class="chat-name">Mom</div>
+              <div class="chat-msg"><span class="chat-check">&#10003;&#10003;</span> Did you eat lunch?</div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">12:42 PM</div>
+            </div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar chat-avatar--teal">R</div>
+            <div class="chat-info">
+              <div class="chat-name">Rahul</div>
+              <div class="chat-msg"><span class="chat-check">&#10003;</span> Coming for cricket Sunday?</div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">11:20 AM</div>
+              <div class="chat-badge chat-badge--dim">1</div>
+            </div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar chat-avatar--green">V</div>
+            <div class="chat-info">
+              <div class="chat-name">Vedantu Class 10A</div>
+              <div class="chat-msg"><span class="chat-check">&#10003;&#10003;</span> Teacher: Homework due Monday</div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">Yesterday</div>
+            </div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar chat-avatar--purple">N</div>
+            <div class="chat-info">
+              <div class="chat-name">Neha Didi</div>
+              <div class="chat-msg"><span class="chat-check">&#10003;&#10003;</span> Photo</div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">Yesterday</div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active">
+            <span class="nav-icon">&#128172;</span>
+            <span class="nav-label">Chats</span>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">&#128250;</span>
+            <span class="nav-label">Updates</span>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">&#128101;</span>
+            <span class="nav-label">Communities</span>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">&#128222;</span>
+            <span class="nav-label">Calls</span>
+          </div>
+          <div class="nav-item" onclick="navigateTo('screen-settings')">
+            <span class="nav-icon">&#9881;</span>
+            <span class="nav-label">Settings</span>
+            <span class="nav-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============== SCREEN 5: SETTINGS ============== -->
+      <div class="screen" id="screen-settings">
+        <div class="s-header">
+          <button class="s-header-back" onclick="goBack()" aria-label="Back">&#8592;</button>
+          <span class="s-header-title">Settings</span>
+        </div>
+        <div class="s-body">
+          <div class="settings-profile">
+            <div class="sp-avatar chat-avatar--teal" style="width:56px;height:56px;font-size:22px;">R</div>
+            <div>
+              <div class="sp-name">Rahul Sharma</div>
+              <div class="sp-status">Available</div>
+            </div>
+            <div class="sp-qr">&#9633;</div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-item settings-item--highlight" onclick="navigateTo('screen-dashboard')">
+              <div class="si-left">
+                <span class="si-icon">&#128274;</span>
+                <span>Data &amp; Privacy</span>
+              </div>
+              <div class="si-right">
+                <span class="si-badge">NEW</span>
+                <span class="si-chevron">&#8250;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-item">
+              <div class="si-left"><span class="si-icon">&#128100;</span><span>Account</span></div>
+              <div class="si-right"><span class="si-chevron">&#8250;</span></div>
+            </div>
+            <div class="settings-item">
+              <div class="si-left"><span class="si-icon">&#128172;</span><span>Chats</span></div>
+              <div class="si-right"><span class="si-chevron">&#8250;</span></div>
+            </div>
+            <div class="settings-item">
+              <div class="si-left"><span class="si-icon">&#128276;</span><span>Notifications</span></div>
+              <div class="si-right"><span class="si-chevron">&#8250;</span></div>
+            </div>
+            <div class="settings-item">
+              <div class="si-left"><span class="si-icon">&#128190;</span><span>Storage and Data</span></div>
+              <div class="si-right"><span class="si-chevron">&#8250;</span></div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-item">
+              <div class="si-left"><span class="si-icon">&#10068;</span><span>Help</span></div>
+              <div class="si-right"><span class="si-chevron">&#8250;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============== SCREEN 6: DASHBOARD ============== -->
+      <div class="screen" id="screen-dashboard">
+        <div class="s-header">
+          <button class="s-header-back" onclick="goBack()" aria-label="Back">&#8592;</button>
+          <span class="s-header-title">Data &amp; Privacy</span>
+        </div>
+        <div class="s-body">
+          <div class="db-section">
+            <div class="db-section-title">Active Consents</div>
+            <div class="db-consent-summary" id="db-consent-summary" onclick="navigateTo('screen-consent')">
+            </div>
+          </div>
+
+          <div class="db-section">
+            <div class="db-section-title">Your Data</div>
+            <div class="db-item" onclick="navigateTo('screen-request')">
+              <div class="db-item-left">
+                <span class="db-item-icon">&#8615;</span>
+                <span>Request a copy of your data</span>
+              </div>
+              <span class="db-item-chevron">&#8250;</span>
+            </div>
+            <div class="db-item">
+              <div class="db-item-left">
+                <span class="db-item-icon">&#9998;</span>
+                <span>Correct your data</span>
+              </div>
+              <span class="db-item-chevron">&#8250;</span>
+            </div>
+          </div>
+
+          <div class="db-section">
+            <div class="db-section-title">Account Actions</div>
+            <div class="db-item">
+              <div class="db-item-left">
+                <span class="db-item-icon">&#9881;</span>
+                <span>Review consent choices</span>
+              </div>
+              <span class="db-item-chevron">&#8250;</span>
+            </div>
+            <div class="db-item db-item--danger">
+              <div class="db-item-left">
+                <span class="db-item-icon">&#128465;</span>
+                <span>Delete your data</span>
+              </div>
+              <span class="db-item-chevron">&#8250;</span>
+            </div>
+          </div>
+
+          <div class="db-section">
+            <div class="db-section-title">Support</div>
+            <div class="db-item">
+              <div class="db-item-left">
+                <span class="db-item-icon">&#9993;</span>
+                <span>Grievance Officer (India)</span>
+              </div>
+              <span class="db-item-chevron">&#8250;</span>
+            </div>
+            <div class="db-item">
+              <div class="db-item-left">
+                <span class="db-item-icon">&#128196;</span>
+                <span>Privacy Policy (India)</span>
+              </div>
+              <span class="db-item-chevron">&#8250;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============== SCREEN 7: REQUEST DATA ============== -->
+      <div class="screen" id="screen-request">
+        <div class="s-header">
+          <button class="s-header-back" onclick="goBack()" aria-label="Back">&#8592;</button>
+          <span class="s-header-title">Request Your Data</span>
+        </div>
+        <div class="s-body s-body--center">
+          <div class="req-state" id="req-initial">
+            <div class="req-icon">
+              <svg viewBox="0 0 64 64" width="64" height="64">
+                <rect x="16" y="8" width="32" height="48" rx="3" fill="none" stroke="#667781" stroke-width="2.5"/>
+                <line x1="28" y1="18" x2="36" y2="18" stroke="#667781" stroke-width="2" stroke-linecap="round"/>
+                <line x1="28" y1="46" x2="36" y2="46" stroke="#667781" stroke-width="2" stroke-linecap="round"/>
+                <polyline points="22,32 30,40 42,28" fill="none" stroke="#25D366" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="req-title">Download Your Data</h3>
+            <p class="req-text">We'll prepare a copy of your WhatsApp data — account info, contacts, groups, and settings.</p>
+            <div class="req-note">
+              <span class="req-note-icon">&#128274;</span>
+              <span>Your messages are end-to-end encrypted and cannot be included in this report.</span>
+            </div>
+            <button class="btn btn--primary btn--lg" onclick="requestData()">Request Download</button>
+          </div>
+
+          <div class="req-state hidden" id="req-loading">
+            <div class="spinner"></div>
+            <h3 class="req-title">Preparing your data...</h3>
+            <p class="req-text">This usually takes less than a minute.</p>
+          </div>
+
+          <div class="req-state hidden" id="req-done">
+            <div class="confirm-check">
+              <svg viewBox="0 0 80 80" width="64" height="64">
+                <circle cx="40" cy="40" r="38" fill="#25D36610" stroke="#25D366" stroke-width="2.5"/>
+                <polyline points="24,42 35,53 56,30" fill="none" stroke="#25D366" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="req-title">Request received</h3>
+            <p class="req-text">We'll email your data within <strong>72 hours</strong> to <strong>rahul.sharma@gmail.com</strong></p>
+            <button class="btn btn--primary btn--lg" onclick="navigateTo('screen-dashboard')">Done</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /phone-screen -->
+  </div><!-- /phone -->
+
+  <button class="reset-btn" onclick="resetDemo()" title="Restart the prototype">&#8634; Restart Demo</button>
+</div><!-- /page -->
+
+<script src="script.js"></script>
+</body>
+</html>
